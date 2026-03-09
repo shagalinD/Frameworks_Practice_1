@@ -1,0 +1,43 @@
+### @name = StudyTasks Manual Tests
+
+### 1. Получить все задачи
+GET http://localhost:5000/api/tasks
+
+### 2. Создать новую задачу
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+
+{
+    "title": "Изучить ASP.NET Core",
+    "description": "Пройти туториал по middleware",
+    "difficulty": 4,
+    "isCompleted": false
+}
+
+### 3. Получить задачу по ID
+GET http://localhost:5000/api/tasks/3
+
+### 4. Попытка получить несуществующую задачу
+GET http://localhost:5000/api/tasks/99999
+
+### 5. Создать задачу с пустым названием
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+
+{
+    "title": "",
+    "description": "Эта задача не должна создаться",
+    "difficulty": 2,
+    "isCompleted": false
+}
+
+### 6. Создать задачу со сложностью вне диапазона
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+
+{
+    "title": "Неправильная задача",
+    "description": "Слишком сложная",
+    "difficulty": 10,
+    "isCompleted": false
+}

@@ -1,0 +1,29 @@
+## Visual Studio
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.suo
+*.userprefs
+
+## Build results
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+*.dll
+*.exe
+*.pdb
+
+## Test results
+TestResults/
+*.trx
+
+## IDE files
+*.sln.ide
+*.swp
+*.swo
+*.*~
+project.lock.json
