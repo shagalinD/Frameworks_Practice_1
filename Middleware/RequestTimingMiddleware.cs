@@ -18,19 +18,15 @@ public class RequestTimingMiddleware
         var stopwatch = Stopwatch.StartNew();
         var requestId = context.Items["RequestId"]?.ToString() ?? context.TraceIdentifier;
 
-        try
-        {
-            await _next(context);
-        }
-        finally
-        {
-            stopwatch.Stop();
-            _logger.LogInformation("Request {RequestId} completed in {ElapsedMs}ms",
-                requestId,
-                stopwatch.ElapsedMilliseconds);
+        // Важно: вызываем следующий middleware до того, как начнем работать с ответом
+        await _next(context);
 
-            // Добавляем время выполнения в заголовки ответа
-            context.Response.Headers.Add("X-Response-Time-Ms", stopwatch.ElapsedMilliseconds.ToString());
-        }
+        stopwatch.Stop();
+        _logger.LogInformation("Request {RequestId} completed in {ElapsedMs}ms",
+            requestId,
+            stopwatch.ElapsedMilliseconds);
+
+        // Добавляем время выполнения в заголовки ответа (исправлено предупреждение)
+        context.Response.Headers.TryAdd("X-Response-Time-Ms", stopwatch.ElapsedMilliseconds.ToString());
     }
 }

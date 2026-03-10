@@ -45,6 +45,17 @@ public class TaskRepository : ITaskRepository
 
     public StudyTask Add(StudyTask task)
     {
+        // Валидация входных данных
+        if (string.IsNullOrWhiteSpace(task.Title))
+        {
+            throw new ArgumentException("Title is required and cannot be empty");
+        }
+
+        if (task.Difficulty < 1 || task.Difficulty > 5)
+        {
+            throw new ArgumentException("Difficulty must be between 1 and 5");
+        }
+
         task.Id = _nextId++;
         task.CreatedAt = DateTime.UtcNow;
         _tasks.Add(task);

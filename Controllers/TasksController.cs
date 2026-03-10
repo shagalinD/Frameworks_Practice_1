@@ -35,17 +35,7 @@ public class TasksController : ControllerBase
     [HttpPost]
     public ActionResult<StudyTask> Create([FromBody] StudyTask task)
     {
-        // Валидация входных данных
-        if (string.IsNullOrWhiteSpace(task.Title))
-        {
-            throw new ArgumentException("Title is required and cannot be empty");
-        }
-
-        if (task.Difficulty < 1 || task.Difficulty > 5)
-        {
-            throw new ArgumentException("Difficulty must be between 1 and 5");
-        }
-
+        // Валидация теперь только в репозитории
         var createdTask = _repository.Add(task);
         return CreatedAtAction(nameof(GetById), new { id = createdTask.Id }, createdTask);
     }
